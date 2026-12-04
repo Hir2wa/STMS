@@ -38,9 +38,9 @@ public class EmailService {
         if (mailPassword == null || mailPassword.isEmpty() || mailPassword.equals("YOUR_GMAIL_APP_PASSWORD_HERE")) {
             log.error("❌ EMAIL NOT SENT: Gmail App Password is not configured!");
             log.error("Current password value: {}", mailPassword == null ? "null" : (mailPassword.isEmpty() ? "empty" : "placeholder"));
-            log.error("Please update spring.mail.password in application.properties with your Gmail App Password");
+            log.error("Set the SPRING_MAIL_PASSWORD environment variable (or .env file) to your Gmail App Password");
             log.error("Generate App Password at: https://myaccount.google.com/apppasswords");
-            throw new IllegalStateException("Gmail App Password is not configured. Please set spring.mail.password in application.properties with your Gmail App Password.");
+            throw new IllegalStateException("Gmail App Password is not configured. Set the SPRING_MAIL_PASSWORD environment variable (or .env file) to your Gmail App Password.");
         }
 
         try {
@@ -68,10 +68,10 @@ public class EmailService {
             log.error("  1. Go to: https://myaccount.google.com/apppasswords");
             log.error("  2. Generate a NEW App Password for 'Mail'");
             log.error("  3. Copy the 16-character password (remove spaces)");
-            log.error("  4. Update spring.mail.password in application.properties");
+            log.error("  4. Update SPRING_MAIL_PASSWORD in your environment or .env file");
             log.error("  5. Restart the Spring Boot application");
             log.error("========================================");
-            throw new RuntimeException("Email authentication failed. Please check your Gmail App Password in application.properties. " + e.getMessage(), e);
+            throw new RuntimeException("Email authentication failed. Please check the SPRING_MAIL_PASSWORD environment variable. " + e.getMessage(), e);
         } catch (org.springframework.mail.MailSendException e) {
             log.error("❌❌❌ EMAIL SEND FAILED! ❌❌❌");
             log.error("Error message: {}", e.getMessage());

@@ -30,8 +30,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/school_bus_management_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: "2003"
-      SPRING_MAIL_USERNAME: "alainfabricehirwa@gmail.com"
-      SPRING_MAIL_PASSWORD: "rjafxdsswyruwcql"
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD}  # set in .env (see .env.example)
     depends_on:
       db:
         condition: service_healthy
