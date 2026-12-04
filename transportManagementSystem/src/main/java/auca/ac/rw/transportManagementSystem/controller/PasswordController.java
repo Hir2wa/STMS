@@ -83,7 +83,7 @@ public class PasswordController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
                 "success", false,
                 "error", e.getMessage(),
-                "hint", "Please check email configuration in application.properties"
+                "hint", "Please check the SPRING_MAIL_USERNAME / SPRING_MAIL_PASSWORD environment variables"
             ));
         } catch (RuntimeException e) {
             log.error("Runtime error sending OTP: {}", e.getMessage(), e);
@@ -211,7 +211,7 @@ public class PasswordController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
                 "success", false,
                 "error", "Failed to send test email: " + e.getMessage(),
-                "hint", "Make sure you've configured spring.mail.password in application.properties with your Gmail App Password"
+                "hint", "Make sure SPRING_MAIL_PASSWORD is set to your Gmail App Password (environment variable or .env file)"
             ));
         }
     }
